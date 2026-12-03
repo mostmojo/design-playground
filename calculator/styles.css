@@ -55,4 +55,5 @@ body {
 .key-clear  { grid-column: span 3; }
 .key-zero   { grid-column: span 2; }
 .key-op     { color: var(--color-accent); }
+.key-op.is-active { background: var(--color-accent); color: var(--color-surface); border-color: var(--color-accent); }
 .key-equals { background: var(--color-ink); color: var(--color-surface); border-color: var(--color-ink); }

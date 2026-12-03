@@ -1,6 +1,7 @@
 // Calculator v0 logic: digits, decimal, + − × ÷, equals, clear.
 
 const display = document.getElementById("display");
+const opKeys = document.querySelectorAll(".key-op");
 
 let current = "0";      // the number being typed
 let stored = null;      // the number before the operator
@@ -9,6 +10,13 @@ let startNew = false;   // next digit starts a fresh number
 
 function render() {
   display.textContent = current;
+
+  // Highlight the chosen operator until the next number is typed.
+  opKeys.forEach((key) => {
+    const isActive = operator !== null && startNew && key.dataset.op === operator;
+    key.classList.toggle("is-active", isActive);
+    key.setAttribute("aria-pressed", String(isActive));
+  });
 }
 
 function calculate(a, b, op) {
